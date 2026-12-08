@@ -172,4 +172,39 @@ public class MainActivity extends Activity {
         content.addView(box, lp);
         box.addView(label(title, 12, true, TEXT));
         EditText e = new EditText(this);
+        e.setSingleLine(true);
+        e.setHint(hint);
+        e.setText(prefs.getString(key, ""));
+        e.setTextColor(TEXT);
+        e.setHintTextColor(MUTED);
+        box.addView(e);
+        e.setOnFocusChangeListener((v, focused) -> {
+            if (!focused) prefs.edit().putString(key, e.getText().toString().trim()).apply();
+        });
+    }
+
+    private void addButton(String title, Runnable action) {
+        Button b = smallButton(title);
+        content.addView(b);
+        b.setOnClickListener(v -> action.run());
+    }
+
+    private Button smallButton(String s) {
+        Button b = new Button(this);
+        b.setText(s);
+        b.setTextSize(10);
+        return b;
+    }
+
+    private TextView label(String s, int size, boolean bold, int color) {
+        TextView t = new TextView(this);
+        t.setText(s);
+        t.setTextSize(size);
+        t.setTextColor(color);
+        if (bold) t.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        return t;
+    }
+
+    private int dp(int n) { return (int)(n * getResources().getDisplayMetrics().density); }
+}
         
