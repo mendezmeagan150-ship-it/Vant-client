@@ -172,4 +172,4 @@ public class MainActivity extends Activity {
         content.addView(box, lp);
         box.addView(label(title, 12, true, TEXT));
         EditText e = new EditText(this);
-        e.setSingleL
+        
